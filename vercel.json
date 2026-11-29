@@ -42,10 +42,7 @@
     },
     {
       "src": "/book/?",
-      "status": 308,
-      "headers": {
-        "Location": "/start#book"
-      }
+      "dest": "/book.html"
     },
     {
       "src": "/features/?",
