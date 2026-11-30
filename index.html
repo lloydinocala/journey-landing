@@ -57,6 +57,8 @@ button{font-family:inherit}
 .watch small{display:block;font-weight:600;font-size:12px;color:#51647A;text-align:left}
 .watching .hero-copy,.watching .shade{opacity:0;pointer-events:none}
 .filmbar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:none;gap:10px;z-index:3}
+/* Laptop & desktop: keep the buttons in the lower-left corner, stacked, clear of the film's subtitles. */
+@media (min-aspect-ratio:1/1){.filmbar{left:clamp(16px,3vw,32px);bottom:clamp(16px,3vh,32px);transform:none;flex-direction:column;align-items:flex-start}}
 .watching .filmbar{display:flex}
 .filmbar button{min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:800;cursor:pointer;background:rgba(5,14,25,.75);color:#fff;backdrop-filter:blur(6px)}
 .filmbar .cta{background:var(--cyan);color:#04121F}
