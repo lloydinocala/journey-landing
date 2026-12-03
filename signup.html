@@ -16,7 +16,7 @@
   <nav class="nav">
     <a class="opt" href="/demo">Watch the demo</a>
     <a class="opt" href="/start#book">Book a demo</a>
-    <a class="cta" href="tel:+13524846341">📞 (352) 484-6341</a>
+    <a class="cta" href="tel:+18446251351">📞 (844) 625-1351</a>
   </nav>
 </div></header>
 
@@ -43,6 +43,7 @@
         <div class="seg" id="bill"><button type="button" data-b="monthly">Monthly</button><button type="button" data-b="commit">1-Yr Commitment</button><button type="button" data-b="annual" class="on">Annual</button></div></div>
       <div class="note" style="margin-top:22px">Save up to 25% with annual billing.</div>
     </div>
+    <p class="note" style="margin:0 0 10px">Clara, your AI receptionist, is included in every plan. She answers, books the job and texts you the details. Each HVAC plan includes everything in the plan to its left. <a href="/features" style="color:var(--navy);font-weight:700">See every feature →</a></p>
     <div class="plans" id="plans"></div>
     <div class="fm" style="margin-top:14px"><label style="margin-top:0">Add-ons you're interested in</label>
       <div class="addons"><label><input type="checkbox" value="Air Care Home customer app"> Air Care Home customer app</label><label><input type="checkbox" value="Systems Estimate App"> Systems Estimate App</label><label><input type="checkbox" value="Texting Receptionist"> Texting Receptionist</label><label><input type="checkbox" value="Journey Accounting"> Journey Accounting</label></div>
@@ -68,7 +69,7 @@
 
 <section class="sec" id="step2" style="display:none"><div class="wrap">
   <h2>Book your setup call</h2>
-  <p class="lede">Pick a time on Lloyd's calendar. On the call we'll set up your account together and get your trial started. Can't find a time? Call <a href="tel:+13524846341"><b>(352) 484-6341</b></a>.</p>
+  <p class="lede">Pick a time on Lloyd's calendar. On the call we'll set up your account together and get your trial started. Can't find a time? Call <a href="tel:+18446251351"><b>(844) 625-1351</b></a>.</p>
   <div id="booking"></div>
   <p class="note" style="margin-top:14px"><a href="#" id="skip">I'd rather have Lloyd call me to set a time</a></p>
 </div></section>
@@ -109,12 +110,18 @@
   // Same pricing as the home page. Monthly = set price; 1-yr = 15% off; annual = 25% off; rounded to $5.
   var PRICES = { duct: 99, solo: 129, grow: 299, run: 599, pro: 999 };
   var PLANS = [
-    { key: 'duct', name: 'Duct Cleaning', sm: '2 users · duct cleaning only · Clara 150 min' },
-    { key: 'solo', name: 'Solopreneur', sm: '3 users · Clara 150 min' },
-    { key: 'grow', name: 'Grow', sm: '10 users · most popular · Clara 500 min' },
-    { key: 'run', name: 'Run', sm: '25 users · inventory, fleet & HR · Clara 1,200 min' },
-    { key: 'pro', name: 'Pro', sm: '50 users · commercial & payroll · Clara 2,500 min' },
+    { key: 'duct', name: 'Duct Cleaning', sm: '2 users · Clara 150 min/mo', lead: 'Duct cleaning only',
+      items: ['Guided duct cleaning estimate & pricebook', 'Your own Duct Cleaning estimate app', 'Clara answers & books your calls', 'Missed-call text-back & Text Us QR codes', 'Invoices, card payments & QuickBooks', 'Reviews, referrals & repeat-cleaning reminders'] },
+    { key: 'solo', name: 'Solopreneur', sm: '3 users · Clara 150 min/mo', lead: 'For the budding business',
+      items: ['Guided system estimates with real prices', 'Flat-rate & systems pricebooks', 'Financing links & deposits', 'Permits, warranty registrations & EPA 608', 'Maintenance agreements', 'Clara, Journey Phone, Quincy & QuickBooks'] },
+    { key: 'grow', name: 'Grow', sm: '10 users · Clara 500 min/mo · most popular', lead: 'Everything in Solopreneur, plus',
+      items: ['The office: Train Station & Dispatch Station', 'Live GPS dispatch map & routes', 'Dashboards & Lead Board', 'Marketing Center & email follow-ups', 'Filter program', 'Team roles, time clock & payroll prep'] },
+    { key: 'run', name: 'Run', sm: '25 users · Clara 1,200 min/mo', lead: 'Everything in Grow, plus',
+      items: ['Inventory: stock, POs, receiving & vendors', 'Job costing', 'Fleet & tool tracking', 'Full HR', 'Quincy Analyst, your AI business analyst', 'Skills matrix & scorecards'] },
+    { key: 'pro', name: 'Pro', sm: '50 users · Clara 2,500 min/mo', lead: 'Everything in Run, plus',
+      items: ['Commercial projects: AIA pay apps, change orders, RFIs', 'Full payroll administration', 'Certified & prevailing-wage payroll', 'Inventory forecast, valuation & variance'] },
   ];
+  var esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var TEAM_LABEL = { solo: 'Just me +1', t1: '2-5 people', t2: '6-10 people', t3: '11-15 people', big: '16 or more' };
   var BILL_LABEL = { monthly: 'Monthly, no commitment', commit: 'Monthly, 1-year commitment', annual: 'Annual' };
   var MAP = { 'duct cleaning': 'duct', duct: 'duct', solopreneur: 'solo', solo: 'solo', grow: 'grow', run: 'run', pro: 'pro', 'pro starter': 'solo', starter: 'solo', growing: 'grow', ambitious: 'run', established: 'pro' };
@@ -133,7 +140,7 @@
       var base = PRICES[p.key], ok = avail(p.key);
       var pr = '$' + priceFor(base) + '<small>/mo' + (st.bill === 'annual' ? ', billed annually' : '') + '</small>';
       var d = document.createElement('button'); d.type = 'button'; d.className = 'plan' + (st.plan === p.key ? ' on' : '') + (ok ? '' : ' na');
-      d.innerHTML = '<h4>' + p.name + '</h4><div class="pr">' + pr + '</div><div class="sm">' + p.sm + '</div>';
+      d.innerHTML = '<h4>' + p.name + '</h4><div class="pr">' + pr + '</div><div class="sm">' + p.sm + '</div><div class="lead">' + esc(p.lead) + '</div><ul>' + p.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       if (ok) d.addEventListener('click', function () { st.plan = p.key; render(); });
       box.appendChild(d);
     });

@@ -45,6 +45,13 @@
       "dest": "/book.html"
     },
     {
+      "src": "/preview(\\.html)?/?",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
       "src": "/features/?",
       "dest": "/features.html"
     },

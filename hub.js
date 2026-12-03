@@ -3,7 +3,7 @@
 (function () {
   var FN = 'https://gatndtsmjrxdgxquvydw.supabase.co/functions/v1/website-hub';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhdG5kdHNtanJ4ZGd4cXV2eWR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzMDgzMjMsImV4cCI6MjA5ODg4NDMyM30._JpUIXueoySXdlk_6pNQ_hXzoDlsqsUriNShn5HGVmo';
-  var PHONE = '(352) 484-6341';
+  var PHONE = '(844) 625-1351';
 
   function api(body) {
     return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON }, body: JSON.stringify(body) })
@@ -67,7 +67,7 @@
         if (d && d.ok) {
           root.innerHTML = '<div class="panel done"><div class="big">✅</div><h3>You\'re booked.</h3><p>Lloyd will call you <b>' + esc(d.when || '') + '</b> (Eastern).</p>' +
             (body.reminders_ok ? '<p style="margin-top:6px">A confirmation is on its way, with reminders before the call.</p>' : '') +
-            '<p style="margin-top:14px">Need a different time? Call or text <a href="tel:+13524846341"><b>' + PHONE + '</b></a>.</p></div>';
+            '<p style="margin-top:14px">Need a different time? Call or text <a href="tel:+18446251351"><b>' + PHONE + '</b></a>.</p></div>';
           if (opts.onDone) opts.onDone(d.when);
           return;
         }
@@ -99,7 +99,7 @@
       timesEl.innerHTML = '<div class="empty">Loading open times…</div>';
       api({ action: 'slots' }).then(function (d) {
         state.days = (d && d.days) || [];
-        if (!state.days.length) { daysEl.innerHTML = ''; timesEl.innerHTML = '<div class="empty">No open times online right now — call <a href="tel:+13524846341"><b>' + PHONE + '</b></a> and we\'ll set one up.</div>'; return; }
+        if (!state.days.length) { daysEl.innerHTML = ''; timesEl.innerHTML = '<div class="empty">No open times online right now — call <a href="tel:+18446251351"><b>' + PHONE + '</b></a> and we\'ll set one up.</div>'; return; }
         if (!state.days.some(function (x) { return x.day === state.day; })) state.day = state.days[0].day;
         state.slot = null; renderDays(); renderTimes(); renderRight();
       });

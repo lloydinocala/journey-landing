@@ -140,6 +140,11 @@ section.sec.alt{background:#fff}
 .plan .sm{font-size:12.5px;color:var(--mute);margin-top:4px}
 .plan.on{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,176,240,.35)}
 .plan.na{opacity:.45;cursor:not-allowed}
+.plan .lead{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);margin-top:10px}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px;line-height:1.4;color:#1F3A5A}
+.plan li{position:relative;padding:2px 0 2px 16px}
+.plan li::before{content:'✓';position:absolute;left:0;color:#00B0F0;font-weight:800}
+.plans .plan{display:flex;flex-direction:column}
 .seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:8px;overflow:hidden;background:#fff}
 .seg button{border:0;background:transparent;padding:8px 14px;font-weight:700;font-size:13px;color:var(--navy);cursor:pointer}
 .seg button.on{background:var(--navy);color:#fff}
