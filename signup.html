@@ -45,7 +45,7 @@
     </div>
     <div class="plans" id="plans"></div>
     <div class="fm" style="margin-top:14px"><label style="margin-top:0">Add-ons you're interested in</label>
-      <div class="addons"><label><input type="checkbox" value="AI Receptionist"> AI Receptionist</label><label><input type="checkbox" value="Marketing Module"> Marketing Module</label><label><input type="checkbox" value="Journey Accounting"> Journey Accounting</label></div>
+      <div class="addons"><label><input type="checkbox" value="Air Care Home customer app"> Air Care Home customer app</label><label><input type="checkbox" value="Systems Estimate App"> Systems Estimate App</label><label><input type="checkbox" value="Texting Receptionist"> Texting Receptionist</label><label><input type="checkbox" value="Journey Accounting"> Journey Accounting</label></div>
     </div>
   </div>
 
@@ -107,30 +107,31 @@
       }).catch(function () {});
   }
   // Same pricing as the home page. Monthly = set price; 1-yr = 15% off; annual = 25% off; rounded to $5.
-  var PRICES = { starter: { solo: 99 }, growing: { t1: 199, t2: 249, t3: 349 }, ambitious: { t1: 299, t2: 349, t3: 499 } };
+  var PRICES = { duct: 99, solo: 129, grow: 299, run: 599, pro: 999 };
   var PLANS = [
-    { key: 'starter', name: 'Pro Starter', sm: 'Solo or Solo +1' },
-    { key: 'growing', name: 'Growing', sm: 'Most popular' },
-    { key: 'ambitious', name: 'Ambitious', sm: 'Inventory, marketing, premium payroll' },
-    { key: 'established', name: 'Established', sm: 'Unlimited seats · HR & accounting' },
+    { key: 'duct', name: 'Duct Cleaning', sm: '2 users · duct cleaning only · Clara 150 min' },
+    { key: 'solo', name: 'Solopreneur', sm: '3 users · Clara 150 min' },
+    { key: 'grow', name: 'Grow', sm: '10 users · most popular · Clara 500 min' },
+    { key: 'run', name: 'Run', sm: '25 users · inventory, fleet & HR · Clara 1,200 min' },
+    { key: 'pro', name: 'Pro', sm: '50 users · commercial & payroll · Clara 2,500 min' },
   ];
   var TEAM_LABEL = { solo: 'Just me +1', t1: '2-5 people', t2: '6-10 people', t3: '11-15 people', big: '16 or more' };
   var BILL_LABEL = { monthly: 'Monthly, no commitment', commit: 'Monthly, 1-year commitment', annual: 'Annual' };
-  var MAP = { 'pro starter': 'starter', starter: 'starter', growing: 'growing', ambitious: 'ambitious', established: 'established' };
+  var MAP = { 'duct cleaning': 'duct', duct: 'duct', solopreneur: 'solo', solo: 'solo', grow: 'grow', run: 'run', pro: 'pro', 'pro starter': 'solo', starter: 'solo', growing: 'grow', ambitious: 'run', established: 'pro' };
   var q = new URLSearchParams(location.search);
   var st = { team: TEAM_LABEL[q.get('team')] ? q.get('team') : 'solo', bill: BILL_LABEL[q.get('bill')] ? q.get('bill') : 'annual', plan: MAP[String(q.get('plan') || '').toLowerCase()] || null };
   var r5 = function (x) { return Math.round(x / 5) * 5; };
   var priceFor = function (b) { return st.bill === 'monthly' ? b : st.bill === 'commit' ? r5(b * .85) : r5(b * .75); };
-  function avail(k) { if (k === 'established') return true; if (k === 'starter') return st.team === 'solo'; return st.team !== 'solo'; }
+  function avail(k) { return true; }
   function render() {
     document.getElementById('team').value = st.team;
     [].forEach.call(document.querySelectorAll('#bill button'), function (b) { b.classList.toggle('on', b.dataset.b === st.bill); });
     if (st.plan && !avail(st.plan)) st.plan = null;
-    if (!st.plan) st.plan = st.team === 'solo' ? 'starter' : st.team === 'big' ? 'established' : 'growing';
+    if (!st.plan) st.plan = st.team === 'solo' ? 'solo' : st.team === 't1' || st.team === 't2' ? 'grow' : st.team === 't3' ? 'run' : 'pro';
     var box = document.getElementById('plans'); box.innerHTML = '';
     PLANS.forEach(function (p) {
-      var base = (PRICES[p.key] || {})[st.team], ok = avail(p.key);
-      var pr = p.key === 'established' || st.team === 'big' ? 'Custom pricing' : base ? '$' + priceFor(base) + '<small>/mo' + (st.bill === 'annual' ? ', billed annually' : '') + '</small>' : (p.key === 'starter' ? 'Solo or Solo +1 only' : 'Teams of 2 or more');
+      var base = PRICES[p.key], ok = avail(p.key);
+      var pr = '$' + priceFor(base) + '<small>/mo' + (st.bill === 'annual' ? ', billed annually' : '') + '</small>';
       var d = document.createElement('button'); d.type = 'button'; d.className = 'plan' + (st.plan === p.key ? ' on' : '') + (ok ? '' : ' na');
       d.innerHTML = '<h4>' + p.name + '</h4><div class="pr">' + pr + '</div><div class="sm">' + p.sm + '</div>';
       if (ok) d.addEventListener('click', function () { st.plan = p.key; render(); });

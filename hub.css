@@ -131,7 +131,7 @@ section.sec.alt{background:#fff}
 .step i{font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid #9fbdd6;display:flex;align-items:center;justify-content:center;font-size:13px}
 .step.on{color:#fff} .step.on i{border-color:var(--cyan);background:var(--cyan);color:var(--navy-dd)}
 .step.done i{border-color:#fff;background:#fff;color:var(--navy)}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:900px){ .plans{grid-template-columns:repeat(2,1fr)} }
 .plan{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;cursor:pointer;text-align:left}
 .plan h4{font-family:var(--serif);font-size:20px;color:#111}
