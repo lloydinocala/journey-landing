@@ -33,6 +33,9 @@
   .jtop nav a:hover{color:#fff}
   .jtop nav .cta{background:#00B0F0;color:#08192B;padding:8px 14px;border-radius:7px;white-space:nowrap}
   .jtop .jb .h{font-weight:900}
+  .jtop nav a.tel{color:#fff;font-weight:700;white-space:nowrap}
+  .jtop nav a.tel .short{display:none}
+  @media (max-width:760px){ .jtop nav a.tel .long{display:none} .jtop nav a.tel .short{display:inline} .jtop nav{gap:10px} .jtop .jw{gap:10px} .jtop nav .cta{padding:7px 10px;font-size:13.5px} .jtop .jb .j{font-size:24px} .jtop .jb .h{font-size:18px} }
   @media (max-width:760px){ .jtop nav a.opt{display:none} .jtop nav a.opt.home{display:inline} .jtop nav{gap:12px} }
 </style>
 <header class="jtop"><div class="jw">
@@ -42,6 +45,7 @@
     <a class="opt" href="/features">Features</a>
     <a class="opt" href="/signup">Plans &amp; pricing</a>
     <a class="opt" href="/demo">Watch the demo</a>
+    <a class="tel" href="tel:+18446251351" aria-label="Call (844) 625-1351"><span class="long">📞 (844) 625-1351</span><span class="short">Call</span></a>
     <a class="cta" href="/start#book">Book a demo</a>
   </nav>
 </div></header>

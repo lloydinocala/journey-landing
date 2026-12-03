@@ -22,6 +22,9 @@ button{font-family:inherit}
 .nav a:hover,.nav a.on{color:#fff}
 .nav .cta{background:var(--cyan);color:var(--navy-dd);padding:8px 14px;border-radius:7px;white-space:nowrap}
 .nav .cta:hover{color:var(--navy-dd);filter:brightness(1.05)}
+.nav a.tel{color:#fff;font-weight:700;white-space:nowrap}
+.nav a.tel .short{display:none}
+@media (max-width:760px){ .nav a.tel .long{display:none} .nav a.tel .short{display:inline} .nav{gap:10px} .brand .j{font-size:23px} .brand .h{font-size:17px} .nav .cta{padding:7px 10px;font-size:13.5px} .top .wrap{gap:10px} }
 @media (max-width:760px){ .nav a.opt{display:none} .nav a.opt.home{display:inline} .nav{gap:12px} }
 
 /* Hero band */
