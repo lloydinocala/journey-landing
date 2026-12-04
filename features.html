@@ -96,7 +96,7 @@
   var bar = document.getElementById('tierbar'), find = document.getElementById('find');
   ORDER.forEach(function (k) {
     var b = document.createElement('button'); b.className = 'tbtn'; b.dataset.k = k;
-    b.innerHTML = esc(DATA[k].name) + '<small>$' + DATA[k].price + '/mo</small>';
+    b.innerHTML = esc(DATA[k].name) + '<small>' + (k === 'pro' ? 'Call for pricing' : '$' + DATA[k].price + '/mo') + '</small>';
     b.addEventListener('click', function () { st.plan = k; render(); history.replaceState(null, '', '?plan=' + k); });
     bar.insertBefore(b, find);
   });
@@ -119,7 +119,7 @@
       box.appendChild(d);
     });
     if (!total) box.innerHTML = '<p class="none" style="grid-column:1/-1">No feature in ' + esc(DATA[st.plan].name) + ' matches “' + esc(st.find) + '.” Try another plan or word.</p>';
-    document.getElementById('title').textContent = DATA[st.plan].name + ' · $' + DATA[st.plan].price + '/month';
+    document.getElementById('title').textContent = DATA[st.plan].name + ' · ' + (st.plan === 'pro' ? 'call for pricing' : '$' + DATA[st.plan].price + '/month');
     document.getElementById('sub').textContent = LEAD[st.plan] + (st.find ? '' : ' ' + total + ' features.');
     document.getElementById('legend').style.visibility = (st.plan === 'grow' || st.plan === 'run' || st.plan === 'pro') ? 'visible' : 'hidden';
   }

@@ -46,7 +46,7 @@
         <div class="seg" id="bill"><button type="button" data-b="monthly">Monthly</button><button type="button" data-b="commit">1-Yr Commitment</button><button type="button" data-b="annual" class="on">Annual</button></div></div>
       <div class="note" style="margin-top:22px">Save up to 25% with annual billing.</div>
     </div>
-    <p class="note" style="margin:0 0 10px">Clara, your AI receptionist, is included in every plan. She answers, books the job and texts you the details. Each HVAC plan includes everything in the plan to its left. <a href="/features" style="color:var(--navy);font-weight:700">See every feature →</a></p>
+    <p class="note" style="margin:0 0 10px">Clara, your AI receptionist, is included in every plan. She answers, books the job and texts you the details. Each HVAC plan includes everything in the plan to its left. Need more users than your plan includes? Extra users are $40 per user a month. <a href="/features" style="color:var(--navy);font-weight:700">See every feature →</a></p>
     <div class="plans" id="plans"></div>
     <div class="fm" style="margin-top:14px"><label style="margin-top:0">Add-ons you're interested in</label>
       <div class="addons"><label><input type="checkbox" value="Air Care Home customer app"> Air Care Home customer app</label><label><input type="checkbox" value="Systems Estimate App"> Systems Estimate App</label><label><input type="checkbox" value="Texting Receptionist"> Texting Receptionist</label><label><input type="checkbox" value="Journey Accounting"> Journey Accounting</label></div>
@@ -119,9 +119,9 @@
       items: ['Guided system estimates with real prices', 'Flat-rate & systems pricebooks', 'Financing links & deposits', 'Permits, warranty registrations & EPA 608', 'Maintenance agreements', 'Clara, Journey Phone, Quincy & QuickBooks'] },
     { key: 'grow', name: 'Grow', sm: '10 users · Clara 500 min/mo · most popular', lead: 'Everything in Solopreneur, plus',
       items: ['The office: Train Station & Dispatch Station', 'Live GPS dispatch map & routes', 'Dashboards & Lead Board', 'Marketing Center & email follow-ups', 'Filter program', 'Team roles, time clock & payroll prep'] },
-    { key: 'run', name: 'Run', sm: '25 users · Clara 1,200 min/mo', lead: 'Everything in Grow, plus',
+    { key: 'run', name: 'Run', sm: '20 users · Clara 1,200 min/mo', lead: 'Everything in Grow, plus',
       items: ['Inventory: stock, POs, receiving & vendors', 'Job costing', 'Fleet & tool tracking', 'Full HR', 'Quincy Analyst, your AI business analyst', 'Skills matrix & scorecards'] },
-    { key: 'pro', name: 'Pro', sm: '50 users · Clara 2,500 min/mo', lead: 'Everything in Run, plus',
+    { key: 'pro', name: 'Pro', sm: '50+ users · Clara 2,500+ min/mo', lead: 'Everything in Run, plus',
       items: ['Commercial projects: AIA pay apps, change orders, RFIs', 'Full payroll administration', 'Certified & prevailing-wage payroll', 'Inventory forecast, valuation & variance'] },
   ];
   var esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
@@ -141,7 +141,7 @@
     var box = document.getElementById('plans'); box.innerHTML = '';
     PLANS.forEach(function (p) {
       var base = PRICES[p.key], ok = avail(p.key);
-      var pr = '$' + priceFor(base) + '<small>/mo' + (st.bill === 'annual' ? ', billed annually' : '') + '</small>';
+      var pr = p.key === 'pro' ? 'Call for pricing' : '$' + priceFor(base) + '<small>/mo' + (st.bill === 'annual' ? ', billed annually' : '') + '</small>';
       var d = document.createElement('button'); d.type = 'button'; d.className = 'plan' + (st.plan === p.key ? ' on' : '') + (ok ? '' : ' na');
       d.innerHTML = '<h4>' + p.name + '</h4><div class="pr">' + pr + '</div><div class="sm">' + p.sm + '</div><div class="lead">' + esc(p.lead) + '</div><ul>' + p.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       if (ok) d.addEventListener('click', function () { st.plan = p.key; render(); });
