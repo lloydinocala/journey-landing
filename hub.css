@@ -167,3 +167,4 @@ footer a{color:#cfe3f3;margin:0 8px}
 /* Keep nav labels on one line on mid-size screens */
 .nav a{white-space:nowrap}
 @media (max-width:1120px) and (min-width:761px){ .nav{gap:12px;font-size:13.5px} .nav a.tel .long{display:none} .nav a.tel .short{display:inline} }
+@media (max-width:1000px) and (min-width:761px){ .nav{gap:10px} .nav a.opt[href="/demo"]:not(.on){display:none} .brand .j{font-size:24px} .brand .h{font-size:18px} }

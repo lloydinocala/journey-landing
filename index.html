@@ -27,7 +27,7 @@ button{font-family:inherit}
 /* header */
 .top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,40px);transition:background .3s}
 .top.solid{background:rgba(5,14,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.brand{display:flex;align-items:baseline;gap:2px;text-decoration:none;line-height:1}
+.brand{display:flex;align-items:baseline;gap:2px;text-decoration:none;line-height:1;white-space:nowrap}
 .brand .j{font-family:'Times New Roman',Times,serif;font-weight:700;color:var(--cyan);font-size:28px}
 .brand .h{font-family:'Arial Black','Archivo Black',sans-serif;color:#fff;font-size:17px;letter-spacing:.02em}
 .nav{display:flex;align-items:center;gap:4px}
@@ -193,6 +193,7 @@ footer a{color:var(--muted);margin:0 8px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.play{animation:none}}
 </style>
+<link rel="stylesheet" href="/reel.css">
 </head>
 <body>
 
@@ -204,6 +205,7 @@ footer a{color:var(--muted);margin:0 8px}
     <a class="opt" href="/features">Features</a>
     <a class="opt" href="/signup">Plans &amp; pricing</a>
     <a class="opt" href="/demo">Watch the demo</a>
+    <a class="opt" href="/watch">Videos</a>
     <a class="tel" href="tel:+18446251351" aria-label="Call (844) 625-1351"><span class="long">📞 (844) 625-1351</span><span class="short">Call</span></a>
     <a class="cta" href="/start#book">Book a demo</a>
   </nav>
@@ -222,6 +224,31 @@ footer a{color:var(--muted);margin:0 8px}
     </div>
   </div>
   <div class="filmbar"><button id="mute">Sound off</button><button id="closefilm">Back</button><a class="btn cyan" style="min-height:46px" href="/start#book">Book a demo</a></div>
+</section>
+
+<section id="reel" class="jr" aria-labelledby="reel-h">
+  <div class="jr-head">
+    <div>
+      <span class="kick">Journey on film</span>
+      <h2 id="reel-h">Watch Journey work.</h2>
+      <p class="lede">Short films, about a minute each. Pick one and it plays right here.</p>
+    </div>
+    <div class="jr-ctrl">
+      <button type="button" class="jr-prev" aria-label="Previous video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="jr-pause" aria-label="Stop the carousel"></button>
+      <button type="button" class="jr-next" aria-label="Next video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <a class="jr-all" href="/watch">All videos →</a>
+    </div>
+  </div>
+  <div class="jr-view"><div class="jr-track"></div></div>
+  <div class="jr-stage" hidden>
+    <div class="jr-screen"></div>
+    <div class="jr-bar">
+      <div class="jr-now"><b></b><span></span></div>
+      <button type="button" class="jr-back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to the videos</button>
+      <a class="btn cyan" href="/start#book">Book a demo</a>
+    </div>
+  </div>
 </section>
 
 <section id="pains" class="sec">
@@ -336,7 +363,7 @@ footer a{color:var(--muted);margin:0 8px}
 
 <footer>
   © 2026 Journey-HVAC, operated by Ventex IQ Corp · PO Box 1954, Ocala, FL 34478
-  <div style="margin-top:8px"><a href="tel:+18446251351">(844) 625-1351</a>·<a href="/features">Features</a>·<a href="/signup">Plans &amp; pricing</a>·<a href="/demo">Watch the tour</a>·<a href="/privacy.html">Privacy</a>·<a href="/terms.html">Terms</a>·<a href="/support">Support</a></div>
+  <div style="margin-top:8px"><a href="tel:+18446251351">(844) 625-1351</a>·<a href="/features">Features</a>·<a href="/signup">Plans &amp; pricing</a>·<a href="/demo">Watch the tour</a>·<a href="/watch">Videos</a>·<a href="/privacy.html">Privacy</a>·<a href="/terms.html">Terms</a>·<a href="/support">Support</a></div>
 </footer>
 
 <script>
@@ -355,7 +382,7 @@ footer a{color:var(--muted);margin:0 8px}
   document.getElementById('watch').addEventListener('click', watch);
   document.getElementById('closefilm').addEventListener('click', unwatch);
   mute.addEventListener('click', function(){ film.muted = !film.muted; mute.textContent = film.muted ? 'Sound on' : 'Sound off' });
-  film.addEventListener('ended', function(){ unwatch(); document.getElementById('pains').scrollIntoView({behavior:'smooth'}) });
+  film.addEventListener('ended', function(){ unwatch(); document.getElementById('reel').scrollIntoView({behavior:'smooth'}) });
 
   addEventListener('scroll', function(){ top.classList.toggle('solid', scrollY > 40) }, {passive:true});
 
@@ -470,6 +497,15 @@ footer a{color:var(--muted);margin:0 8px}
   au.addEventListener('play',function(){btn.classList.add('on');document.getElementById('pi').innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'});
   au.addEventListener('pause',function(){document.getElementById('pi').innerHTML='<path d="M7 4v16l13-8z"/>'});
   au.addEventListener('timeupdate',function(){ render(au.currentTime); if(au.duration){pt.style.width=(au.currentTime/au.duration*100)+'%'; ptime.textContent=fmt(au.duration-au.currentTime)} });
+})();
+</script>
+<script src="/reel.js"></script>
+<script>
+(function(){
+  var reel=document.getElementById('reel'), film=document.getElementById('film'), au=document.getElementById('audio');
+  // one sound at a time: a reel video quiets the hero film and Clara's call
+  reel.addEventListener('jr-play',function(){ if(film){ film.muted=true; document.getElementById('hero').classList.remove('watching'); film.loop=true } if(au&&!au.paused) au.pause() });
+  JourneyReel.carousel(reel);
 })();
 </script>
 <script src="https://journey-hvac.app/clara-widget.js" data-org="5bb0e0a2-9a0a-4f45-96b9-69e7fe31ba8b" data-label="Talk to Clara" data-color="#00A6D6" async></script>

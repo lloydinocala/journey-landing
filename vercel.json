@@ -56,6 +56,10 @@
       "dest": "/features.html"
     },
     {
+      "src": "/watch/?",
+      "dest": "/watch.html"
+    },
+    {
       "src": "/why/?",
       "dest": "/why.html"
     },
