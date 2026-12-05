@@ -1,80 +1,53 @@
 /* Journey-HVAC video reel: one list of videos, shared by the home page carousel and /watch.
    Videos play from the Journey-HVAC YouTube channel, only when someone clicks one. */
 (function (w) {
-  var CATS = [
-    { k: 'start', t: 'Start here' },
-    { k: 'clara', t: 'Clara and after-hours' },
-    { k: 'field', t: 'In the field' },
-    { k: 'cust', t: "Your customers' app" },
-    { k: 'biz', t: 'Running the shop' }
-  ];
-  var V = [
-    { id: 'Ii8oMS_fIzw', cat: 'clara', len: '1:07', t: 'Clara, the AI receptionist', d: 'Answers every call, books real jobs and calls your on-call tech only when it matters.' },
-    { id: 'mOGLxAVV6eQ', cat: 'start', len: '1:15', t: 'From Surviving to Thriving', d: 'Big-company tools for the small HVAC contractor, all in one place.' },
-    { id: 'QxHAiF15fms', cat: 'field', len: '1:07', t: 'The technician field app', d: 'Real ETAs, automatic start times and step-by-step job cards.' },
-    { id: '_JA478bnSMM', cat: 'cust', len: '1:21', t: "Your customers' app", d: "Booking, warranties and an AI helper, all under your company's name." },
-    { id: 'zhdXQe9ZHv4', cat: 'field', len: '1:13', t: "Book next year's work today", d: 'Next Visit books the return visit, or a reminder to call, right from the job card.' },
-    { id: 'tCFjBP1qx74', cat: 'clara', len: '1:07', t: 'The on-call schedule', d: 'Fair rotations, no coverage gaps, and an on-call tech who gets some sleep.' },
-    { id: 'PrHQFMcfzME', cat: 'field', len: '1:07', t: 'Estimates customers understand', d: 'System estimates in plain English, with the readings right beside them.' },
-    { id: 'GaD9r6r2k9k', cat: 'start', len: '1:30', t: 'Run your company from your phone', d: 'What the office sees, in your pocket, wherever the day takes you.' },
-    { id: 'cmqMRCNF-wI', cat: 'start', len: '1:01', t: 'One platform for the whole company', d: 'Office, field, customers and AI, all working from the same system.' },
-    { id: 'T8Mqz5hzP0E', cat: 'biz', len: '1:15', t: 'Small shop, big-company look', d: 'Look like the biggest company in town, without the overhead.' },
-    { id: 'NXg_7FpQFUA', cat: 'start', len: '1:15', t: '35 years in HVAC, in one app', d: 'Built by a working contractor, not by a software company.' },
-    { id: 'O7Ev1znPzNw', cat: 'biz', len: '1:15', t: "Building an app is easy. Running it isn't.", d: 'What it really takes to keep HVAC software working every single day.' },
-    { id: 'Ki2B1bnWKdQ', cat: 'biz', len: '1:15', t: 'One wrong text can cost $500', d: 'Customer opt-in, opt-out and carrier registration come built in.' },
-    { id: '3n5ZjiRNUP8', cat: 'cust', len: '1:15', t: "Your company's own customer app", d: 'Only a few HVAC shops in each area get it.' },
-    { id: 'AjNhl5mSZzM', cat: 'cust', len: '1:15', t: 'Not every shop will get this app', d: 'A limited number of shops per area. Will yours be one of them?' }
-  ];
+  // The list lives in Journey (Admin → Website Videos). Visitors get the videos switched ON, in order.
+  var SB = 'https://gatndtsmjrxdgxquvydw.supabase.co';
+  var KEY = 'sb_publishable_n9IwxZ46elew_qnLNYFNcA_z0SWP70y';
+  var FILES = SB + '/storage/v1/object/public/site-videos/';
   var CHANNEL = 'https://www.youtube.com/channel/UC9WlViNw6Xqgj4KrNIvx7dQ';
-  var catName = {}; CATS.forEach(function (c) { catName[c.k] = c.t });
+  var V = [];
+  function len(s) { s = Math.round(s || 0); return s ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : '' }
 
-  function thumb(v) { return 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg' }
+  function thumb(v) { return v.poster || '' }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
   var PLAY = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
 
   function card(v, i) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'jr-card'; b.dataset.i = i;
-    b.setAttribute('aria-label', 'Play: ' + v.t + ' (' + v.len + ')');
-    b.innerHTML = '<span class="jr-thumb"><img src="' + thumb(v) + '" alt="" loading="lazy" draggable="false" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg\'">' +
-      '<span class="jr-len">' + v.len + '</span><span class="jr-pb">' + PLAY + '</span></span>' +
-      '<span class="jr-cap"><b>' + esc(v.t) + '</b><small>' + esc(catName[v.cat]) + '</small></span>';
+    b.setAttribute('aria-label', 'Play: ' + v.t + (v.len ? ' (' + v.len + ')' : ''));
+    b.innerHTML = '<span class="jr-thumb">' + (v.poster ? '<img src="' + esc(v.poster) + '" alt="" loading="lazy" draggable="false">' : '') +
+      (v.len ? '<span class="jr-len">' + v.len + '</span>' : '') + '<span class="jr-pb">' + PLAY + '</span></span>' +
+      '<span class="jr-cap"><b>' + esc(v.t) + '</b></span>';
     return b;
   }
 
-  /* ---------- YouTube player (loaded only on the first click) ---------- */
-  var apiWait = null;
-  function api() {
-    if (w.YT && w.YT.Player) return Promise.resolve();
-    if (apiWait) return apiWait;
-    apiWait = new Promise(function (res, rej) {
-      var prev = w.onYouTubeIframeAPIReady;
-      w.onYouTubeIframeAPIReady = function () { if (prev) try { prev() } catch (e) {} res() };
-      var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = rej;
-      document.head.appendChild(s);
-      setTimeout(function () { rej(new Error('timeout')) }, 8000);
-    });
-    return apiWait;
+  /* ---------- the list, from Journey ---------- */
+  var loading = null;
+  function load() {
+    if (loading) return loading;
+    loading = fetch(SB + '/rest/v1/site_videos?select=id,title,blurb,video_path,poster_path,duration_sec&is_active=eq.true&order=sort_order.asc,created_at.asc', { headers: { apikey: KEY } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json() })
+      .then(function (rows) {
+        V = rows.map(function (r) { return { id: r.id, t: r.title, d: r.blurb || '', src: FILES + r.video_path, poster: r.poster_path ? FILES + r.poster_path : '', len: len(r.duration_sec) } });
+        return { items: V };
+      })
+      .catch(function () { return { items: [] } });
+    return loading;
   }
-  // Plays video v inside box. onEnd runs when the video finishes.
+
+  /* ---------- our own player: starts on the tap, nothing links away, tells us when it ends ---------- */
   function play(box, v, onEnd) {
-    box.innerHTML = '<div class="jr-frame"></div>';
-    var slot = box.firstChild, player = null, dead = false;
-    api().then(function () {
-      if (dead) return;
-      player = new w.YT.Player(slot, {
-        host: 'https://www.youtube-nocookie.com', videoId: v.id,
-        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
-        events: {
-          onReady: function (e) { try { e.target.playVideo() } catch (x) {} },
-          onStateChange: function (e) { if (e.data === 0 && onEnd) onEnd() }
-        }
-      });
-    }).catch(function () {
-      if (dead) return;
-      slot.outerHTML = '<iframe class="jr-frame" src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(v.t) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    });
-    return { stop: function () { dead = true; try { player && player.destroy() } catch (e) {} box.innerHTML = '' } };
+    var el = document.createElement('video');
+    el.className = 'jr-frame'; el.src = v.src; if (v.poster) el.poster = v.poster;
+    el.controls = true; el.playsInline = true; el.preload = 'auto';
+    el.setAttribute('playsinline', ''); el.setAttribute('controlsList', 'nodownload noplaybackrate'); el.disablePictureInPicture = true;
+    el.addEventListener('ended', function () { if (onEnd) onEnd() });
+    el.addEventListener('contextmenu', function (e) { e.preventDefault() });
+    box.innerHTML = ''; box.appendChild(el);
+    var p = el.play(); if (p && p.catch) p.catch(function () { });   // called inside the tap, so sound is allowed
+    return { stop: function () { try { el.pause(); el.removeAttribute('src'); el.load() } catch (e) { } box.innerHTML = '' } };
   }
 
   /* ---------- Home page carousel ---------- */
@@ -85,12 +58,17 @@
       bPause = root.querySelector('.jr-pause'), bPrev = root.querySelector('.jr-prev'), bNext = root.querySelector('.jr-next'),
       bBack = root.querySelector('.jr-back');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // two copies of the list so the loop never shows a gap
-    for (var r = 0; r < 2; r++) V.forEach(function (v, i) { var c = card(v, i); if (r) { c.tabIndex = -1; c.setAttribute('aria-hidden', 'true') } track.appendChild(c) });
+    var L = [];
+    function build(list) {
+      L = list; track.innerHTML = '';
+      // two copies of the list so the loop never shows a gap
+      for (var r = 0; r < 2; r++) L.forEach(function (v, i) { var c = card(v, i); if (r) { c.tabIndex = -1; c.setAttribute('aria-hidden', 'true') } track.appendChild(c) });
+      x = 0;
+    }
 
     var x = 0, speed = 26, last = 0, userPaused = reduce, hover = false, onScreen = true, playing = null, nudge = null, drag = null;
     function setW() { return track.scrollWidth / 2 }
-    function step() { var c = track.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) }
+    function step() { var c = track.children[0]; if (!c) return 300; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) }
     function wrap() { var s = setW(); if (s <= 0) return; while (x <= -s) x += s; while (x > 0) x -= s }
     function draw() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)' }
     function moving() { return !userPaused && !hover && onScreen && !playing && !drag && !document.hidden }
@@ -103,6 +81,7 @@
       } else if (moving()) x -= speed * dt;
       wrap(); draw();
       requestAnimationFrame(tick);
+    load().then(function (d) { if (!d.items.length) { root.hidden = true; return } build(d.items) });
     }
     requestAnimationFrame(tick);
 
@@ -142,7 +121,7 @@
 
     track.addEventListener('click', function (e) {
       var c = e.target.closest('.jr-card'); if (!c || moved > 6) return;
-      open(V[+c.dataset.i]);
+      open(L[+c.dataset.i]);
     });
     root.addEventListener('keydown', function (e) {
       if (playing) { if (e.key === 'Escape') close(); return }
@@ -169,5 +148,5 @@
     return { open: open, close: close };
   }
 
-  w.JourneyReel = { videos: V, cats: CATS, catName: catName, channel: CHANNEL, card: card, thumb: thumb, play: play, carousel: carousel, esc: esc };
+  w.JourneyReel = { load: load, channel: CHANNEL, card: card, thumb: thumb, play: play, carousel: carousel, esc: esc };
 })(window);

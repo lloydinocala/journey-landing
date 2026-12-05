@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://journey-hvac.com/watch">
 <meta property="og:title" content="Watch Journey work · Journey-HVAC videos">
 <meta property="og:description" content="Short films on HVAC software with agentic AI, built by a working HVAC contractor.">
-<meta property="og:image" content="https://i.ytimg.com/vi/mOGLxAVV6eQ/maxresdefault.jpg">
+<meta property="og:image" content="https://gatndtsmjrxdgxquvydw.supabase.co/storage/v1/object/public/site-videos/seed/surviving-to-thriving.jpg">
 <meta property="og:url" content="https://journey-hvac.com/watch">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='24' fill='%230C2A47'/><text x='50' y='74' font-size='66' font-weight='800' text-anchor='middle' fill='%2300B0F0' font-family='Georgia,serif'>J</text></svg>">
@@ -59,10 +59,14 @@ footer a{color:var(--muted);margin:0 8px}
 .watch{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 26px 0 8px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-weight:800;font-size:16px;cursor:pointer}
 .watch .pb{width:46px;height:46px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center;color:#04121F}
 .watch small{display:block;font-weight:600;font-size:12px;color:#51647A;text-align:left}
+body.lib{background:#12263C}
+body.lib .lib-bill:after{background:linear-gradient(90deg,rgba(3,9,16,.92) 0%,rgba(3,9,16,.55) 45%,rgba(3,9,16,.1) 75%),linear-gradient(0deg,#12263C 0%,rgba(18,38,60,0) 40%)}
+body.lib .final{background:linear-gradient(180deg,#12263C,var(--navy))}
+body.lib .jr-thumb{box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.1)}
 </style>
 <link rel="stylesheet" href="/reel.css">
 </head>
-<body>
+<body class="lib">
 
 <header class="top" id="top">
   <a class="brand" href="/" aria-label="Journey-HVAC home"><span class="j">Journey</span><span class="h">-HVAC</span></a>
@@ -116,24 +120,24 @@ footer a{color:var(--muted);margin:0 8px}
 <script src="/reel.js"></script>
 <script>
 (function(){
-  var R=JourneyReel, V=R.videos, top=document.getElementById('top'), bill=document.getElementById('bill'),
+  var R=JourneyReel, V=[], top=document.getElementById('top'), bill=document.getElementById('bill'),
     img=document.getElementById('b-img'), stage=document.getElementById('b-stage'), screen=document.getElementById('b-screen'),
-    cur=V.findIndex(function(v){return v.cat==='start'}), player=null;
+    cur=0, player=null;
   document.getElementById('yt').href=R.channel;
   addEventListener('scroll',function(){ top.classList.toggle('solid',scrollY>40) },{passive:true});
 
   function show(i){
-    var v=V[i]; cur=i;
-    img.src=R.thumb(v); img.onerror=function(){ img.onerror=null; img.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg' };
+    var v=V[i]; if(!v) return; cur=i;
+    img.src=R.thumb(v);
     document.getElementById('b-title').textContent=v.t;
-    document.getElementById('b-meta').textContent=R.catName[v.cat]+' · '+v.len;
-    document.getElementById('b-desc').textContent=v.d;
+    document.getElementById('b-meta').textContent=v.len||'';
+    document.getElementById('b-desc').textContent=v.d||'';
     [].forEach.call(document.querySelectorAll('.lib-strip .jr-card'),function(c){ c.classList.toggle('on',+c.dataset.i===i) });
   }
   function play(i){
     show(i); var v=V[i];
     if(player) player.stop();
-    document.getElementById('b-now').textContent=v.t; document.getElementById('b-nowd').textContent=v.d;
+    document.getElementById('b-now').textContent=v.t; document.getElementById('b-nowd').textContent=v.d||'';
     bill.classList.add('is-playing'); stage.hidden=false;
     player=R.play(screen,v,back);
     scrollTo({top:0,behavior:'smooth'});
@@ -148,24 +152,27 @@ footer a{color:var(--muted);margin:0 8px}
   document.getElementById('b-back').addEventListener('click',back);
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&player) back() });
 
-  // one row per category, Netflix style
   var rows=document.getElementById('rows');
-  R.cats.forEach(function(c){
-    var list=[]; V.forEach(function(v,i){ if(v.cat===c.k) list.push(i) });
-    if(!list.length) return;
-    var row=document.createElement('section'); row.className='lib-row';
-    row.innerHTML='<h2>'+R.esc(c.t)+'<small>'+list.length+(list.length>1?' videos':' video')+'</small></h2><div class="lib-scroll"><button class="lib-arrow l" type="button" aria-label="Scroll left"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lib-strip"></div><button class="lib-arrow r" type="button" aria-label="Scroll right"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>';
-    var strip=row.querySelector('.lib-strip'), l=row.querySelector('.l'), r=row.querySelector('.r');
-    list.forEach(function(i){ strip.appendChild(R.card(V[i],i)) });
+  function row(title, idx, grid){
+    var r=document.createElement('section'); r.className='lib-row'+(grid?' lib-grid':'');
+    r.innerHTML='<h2>'+R.esc(title)+'<small>'+idx.length+(idx.length>1?' videos':' video')+'</small></h2><div class="lib-scroll"><button class="lib-arrow l" type="button" aria-label="Scroll left"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lib-strip"></div><button class="lib-arrow r" type="button" aria-label="Scroll right"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>';
+    var strip=r.querySelector('.lib-strip'), l=r.querySelector('.l'), rr=r.querySelector('.r');
+    idx.forEach(function(i){ strip.appendChild(R.card(V[i],i)) });
     strip.addEventListener('click',function(e){ var k=e.target.closest('.jr-card'); if(k) play(+k.dataset.i) });
-    function edges(){ l.disabled=strip.scrollLeft<4; r.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4 }
+    function edges(){ l.disabled=grid||strip.scrollLeft<4; rr.disabled=grid||strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4 }
     strip.addEventListener('scroll',edges,{passive:true}); addEventListener('resize',edges);
     l.onclick=function(){ strip.scrollBy({left:-strip.clientWidth*.8,behavior:'smooth'}) };
-    r.onclick=function(){ strip.scrollBy({left:strip.clientWidth*.8,behavior:'smooth'}) };
-    rows.appendChild(row); setTimeout(edges,0);
+    rr.onclick=function(){ strip.scrollBy({left:strip.clientWidth*.8,behavior:'smooth'}) };
+    rows.appendChild(r); setTimeout(edges,0);
+  }
+  R.load().then(function(d){
+    V=d.items;
+    if(!V.length){ bill.hidden=true; rows.innerHTML='<p style="text-align:center;color:var(--soft);padding:140px 20px 20px">Videos are on their way. Meanwhile, see us on <a href="'+R.channel+'" target="_blank" rel="noopener">YouTube</a>.</p>'; return }
+    // every video, in the order set in Journey → Website Videos
+    row('All videos', V.map(function(v,i){return i}), true);
+    var q=new URLSearchParams(location.search).get('v'), qi=V.findIndex(function(v){return v.id===q});
+    show(qi>=0?qi:0);
   });
-  var q=new URLSearchParams(location.search).get('v'), qi=V.findIndex(function(v){return v.id===q});
-  show(qi>=0?qi:cur);
 })();
 </script>
 <script src="https://journey-hvac.app/clara-widget.js" data-org="5bb0e0a2-9a0a-4f45-96b9-69e7fe31ba8b" data-label="Talk to Clara" data-color="#00A6D6" async></script>
