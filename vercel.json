@@ -56,6 +56,10 @@
       "dest": "/features.html"
     },
     {
+      "src": "/why/?",
+      "dest": "/why.html"
+    },
+    {
       "handle": "filesystem"
     }
   ]

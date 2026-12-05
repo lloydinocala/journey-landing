@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Journey — built in a service truck, not a boardroom · Journey-HVAC</title>
+<meta name="description" content="Journey-HVAC was built by an HVAC contractor with 35 years in the trade, who runs his own company on it every day. See why it works the way it does.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='24' fill='%230C2A47'/><text x='50' y='74' font-size='66' font-weight='800' text-anchor='middle' fill='%2300B0F0' font-family='Georgia,serif'>J</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Archivo+Black&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hub.css">
+<style>
+  :root{--yel:#FFD84D;--red:#E5484D}
+  body{background:#08192B;color:#E8F1F8}
+  .AB{font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-weight:400;letter-spacing:.005em}
+  section{position:relative}
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .k2{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+
+  /* 1 hero */
+  .hero{min-height:calc(100vh - 62px);display:flex;align-items:center;overflow:hidden;
+    background:radial-gradient(900px 600px at 78% 30%,rgba(0,176,240,.18),transparent 60%),linear-gradient(160deg,#163E64 0%,#08192B 70%)}
+  .hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:70px}
+  .hero h1{font-size:clamp(40px,7.4vw,92px);line-height:.98;color:#fff;max-width:1000px}
+  .hero h1 .strike{position:relative;color:#7f93a8;white-space:nowrap}
+  .hero h1 .strike::after{content:'';position:absolute;left:-2%;top:54%;height:.09em;width:0;background:var(--red);transform:rotate(-3deg);transition:width .8s ease .9s}
+  .hero.go h1 .strike::after{width:104%}
+  .hero h1 em{font-style:normal;color:var(--yel)}
+  .hero p.lead{font-size:clamp(17px,1.9vw,22px);color:#cfe3f3;max-width:720px;margin-top:22px}
+  .ribbon{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .ribbon span{border:1.5px solid rgba(207,227,243,.35);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;color:#fff;background:rgba(255,255,255,.04)}
+  .ribbon b{color:var(--cyan);font-size:17px;margin-right:4px}
+  .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#8FB4D0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:center;z-index:2}
+  .scrollcue i{display:block;margin:6px auto 0;width:2px;height:26px;background:linear-gradient(#8FB4D0,transparent);animation:cue 1.6s infinite}
+  @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1)}100%{opacity:0}}
+  .bigyears{position:absolute;right:-2vw;bottom:-6vw;font-size:clamp(180px,34vw,460px);line-height:.8;color:rgba(0,176,240,.07);z-index:1;user-select:none}
+
+  /* 2 the offer */
+  .offer{background:#F3EEE3;color:#1E2A36;padding:90px 0}
+  .offer .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .memo{position:relative;background:#FFFDF6;border:1px solid #D9CFB8;box-shadow:0 18px 40px rgba(60,40,10,.18);padding:34px 34px 96px;font-family:'Special Elite','Courier New',monospace;transform:rotate(-1.4deg)}
+  .memo h3{font-family:'Special Elite','Courier New',monospace;font-size:22px;letter-spacing:.06em;border-bottom:2px solid #1E2A36;padding-bottom:8px;margin-bottom:16px}
+  .memo .row{display:flex;gap:12px;font-size:17px;margin:9px 0}
+  .memo .row b{min-width:150px;font-weight:400;color:#6b5f4a}
+  .stamp{position:absolute;right:22px;bottom:22px;font-family:'Archivo Black',Arial,sans-serif;color:var(--red);border:4px solid var(--red);border-radius:8px;padding:6px 14px;font-size:30px;letter-spacing:.06em;transform:rotate(-12deg) scale(2.2);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+  .memo.stamped .stamp{transform:rotate(-12deg) scale(1);opacity:.9}
+  .offer h2{font-size:clamp(28px,3.6vw,44px);line-height:1.05;color:#0C2A47}
+  .offer p{font-size:18.5px;line-height:1.6;margin-top:16px;color:#2c3a48}
+  .offer .punch{font-family:'Archivo Black',Arial,sans-serif;font-size:clamp(22px,2.6vw,30px);color:#0C2A47;margin-top:22px}
+
+  /* 3 pain -> fix cards */
+  .answers{padding:90px 0;background:linear-gradient(180deg,#0C2A47,#08192B)}
+  .answers h2{font-size:clamp(30px,4.4vw,54px);line-height:1.02;color:#fff}
+  .answers .intro{color:#cfe3f3;font-size:18.5px;max-width:760px;margin-top:16px;line-height:1.6}
+  .hint{color:#8FB4D0;font-size:14px;font-weight:700;margin-top:24px}
+  .flips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .flip{perspective:1200px;height:230px;cursor:pointer;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit}
+  .flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+  .flip.on .in{transform:rotateY(180deg)}
+  .flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+  .flip .f{background:#13324F;border:1.5px solid #24506f}
+  .flip .f .tag{font-size:12px;font-weight:800;letter-spacing:.14em;color:#FF8A8D;text-transform:uppercase}
+  .flip .f p{font-family:'Archivo Black',Arial,sans-serif;font-size:21px;line-height:1.2;color:#fff;margin-top:12px}
+  .flip .f .tap{margin-top:auto;font-size:13px;font-weight:800;color:var(--cyan)}
+  .flip .b{background:#fff;color:#1E2A36;transform:rotateY(180deg)}
+  .flip .b .tag{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ok);text-transform:uppercase}
+  .flip .b p{font-size:17px;line-height:1.5;margin-top:10px}
+  .flip .b strong{color:#0C2A47}
+  .flip.wide{grid-column:span 1}
+
+  /* 4 surviving to thriving slider */
+  .thrive{background:#F2F6FA;color:#1E2A36;padding:90px 0}
+  .thrive .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+  .thrive h2{font-size:clamp(30px,4.2vw,52px);line-height:1.02;color:#0C2A47}
+  .thrive p{font-size:18.5px;line-height:1.6;margin-top:16px;color:#2c3a48}
+  .panel{background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(8,25,43,.12);padding:26px 28px}
+  .panel .lbl{display:flex;justify-content:space-between;font-weight:800;color:#0C2A47}
+  .panel .lbl output{font-family:'Archivo Black',Arial,sans-serif;font-size:26px;color:var(--blue)}
+  input[type=range]{width:100%;margin:14px 0 6px;accent-color:#0070C0;height:28px}
+  .scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);font-weight:700}
+  .tools{list-style:none;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+  .tools li{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600}
+  .tools li i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+  .tools li.pop i{transform:scale(1.35)}
+  .panel .note{margin-top:16px;padding:12px 14px;border-radius:12px;background:#EEF6FC;font-weight:700;color:#0C2A47;font-size:15.5px}
+
+  /* 5 chatbot vs agent */
+  .agent{padding:90px 0;background:linear-gradient(180deg,#08192B,#0C2A47)}
+  .agent h2{font-size:clamp(30px,4.4vw,54px);line-height:1.02;color:#fff}
+  .agent .intro{color:#cfe3f3;font-size:18.5px;max-width:760px;margin-top:16px;line-height:1.6}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  .chat{background:#0f2740;border:1.5px solid #24506f;border-radius:20px;padding:20px;min-height:300px;display:flex;flex-direction:column}
+  .chat h4{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .chat.bot h4{color:#FF8A8D}.chat.ag h4{color:#7CE3A8}
+  .msgs{margin-top:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(8px);transition:all .35s}
+  .m.show{opacity:1;transform:none}
+  .m.c{background:#24496b;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .m.a{background:#fff;color:#1E2A36;border-bottom-left-radius:4px}
+  .m.ok{background:#DCFCE7;color:#14532D;font-weight:700}
+  .m.meh{background:#3a4b5c;color:#cfe3f3}
+  .play{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn2{border:0;cursor:pointer;background:var(--cyan);color:#08192B;font-weight:800;font-size:16px;padding:13px 20px;border-radius:10px;text-decoration:none;display:inline-block}
+  .btn2.ghost{background:transparent;color:#fff;border:2px solid #cfe3f3}
+  .vid{margin-top:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+  .vbox{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);background:#000;aspect-ratio:16/9}
+  .vbox video,.vbox img{width:100%;height:100%;object-fit:cover;display:block}
+  .vbox button{position:absolute;inset:0;border:0;background:rgba(8,25,43,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .vbox button span{width:74px;height:74px;border-radius:50%;background:var(--cyan);color:#08192B;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,176,240,.25)}
+  .vid p{color:#cfe3f3;font-size:17.5px;line-height:1.6}
+  .vid p b{color:#fff}
+
+  /* 6 evidence */
+  .evid{background:#fff;color:#1E2A36;padding:90px 0}
+  .evid .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .evid h2{font-size:clamp(30px,4.2vw,52px);line-height:1.02;color:#0C2A47}
+  .evid p{font-size:18.5px;line-height:1.6;margin-top:16px;color:#2c3a48}
+  .gauge{background:#0C2A47;color:#fff;border-radius:22px;padding:26px;box-shadow:0 18px 40px rgba(8,25,43,.25)}
+  .gauge .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+  .gauge .row:last-of-type{border-bottom:0}
+  .gauge .val{font-family:'Archivo Black',Arial,sans-serif;font-size:20px}
+  .gauge .rng{font-size:13px;color:#8FB4D0}
+  .pill{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#14532D;color:#DCFCE7}
+  .verdict{margin-top:18px;padding:16px;border-radius:14px;background:#DCFCE7;color:#14532D;font-weight:800;font-size:19px;text-align:center;opacity:0;transform:scale(.96);transition:all .45s}
+  .verdict.show{opacity:1;transform:none}
+  .verdict small{display:block;font-weight:600;font-size:14.5px;margin-top:4px}
+
+  /* 7 quiz */
+  .quiz{padding:90px 0;background:radial-gradient(800px 500px at 20% 20%,rgba(255,216,77,.10),transparent 60%),#08192B}
+  .quiz h2{font-size:clamp(30px,4.4vw,54px);line-height:1.02;color:#fff}
+  .quiz .intro{color:#cfe3f3;font-size:18.5px;max-width:760px;margin-top:16px;line-height:1.6}
+  .qbox{margin-top:32px;background:#0f2740;border:1.5px solid #24506f;border-radius:22px;padding:30px;max-width:820px}
+  .qstep{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+  .qtext{font-family:'Archivo Black',Arial,sans-serif;font-size:clamp(22px,2.6vw,30px);color:#fff;margin-top:10px;line-height:1.2}
+  .qbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .qbtns button{flex:1;min-width:140px;border:2px solid #cfe3f3;background:transparent;color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:12px;cursor:pointer;transition:background .15s}
+  .qbtns button:hover{background:rgba(255,255,255,.08)}
+  .dots{display:flex;gap:8px;margin-top:22px}
+  .dots i{width:30px;height:6px;border-radius:3px;background:#24506f}
+  .dots i.on{background:var(--cyan)}
+  .res{display:none}
+  .res h3{font-family:'Archivo Black',Arial,sans-serif;font-size:clamp(24px,3vw,34px);color:var(--yel);line-height:1.15}
+  .res p{color:#cfe3f3;font-size:18px;line-height:1.6;margin-top:12px}
+
+  /* 8 yours */
+  .yours{background:var(--cyan);color:#08192B;padding:70px 0}
+  .yours .grid{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  .yours .icon{font-size:90px;line-height:1}
+  .yours h2{font-size:clamp(28px,3.8vw,46px);line-height:1.02}
+  .yours p{font-size:19px;line-height:1.55;margin-top:12px;max-width:780px;font-weight:600}
+
+  /* 9 cta */
+  .final{background:linear-gradient(160deg,#163E64,#08192B);padding:100px 0;text-align:center}
+  .final h2{font-size:clamp(32px,5vw,62px);line-height:1.02;color:#fff}
+  .final h2 em{color:var(--yel);font-style:normal}
+  .final p{color:#cfe3f3;font-size:19px;max-width:700px;margin:18px auto 30px;line-height:1.6}
+  .final .btns a{margin:0 6px 12px}
+  .final .motto{margin-top:34px;color:#8FB4D0;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+  footer.ft{background:var(--navy-dd);color:#8FB4D0;text-align:center;padding:22px 16px;font-size:13px}
+  footer.ft a{color:#cfe3f3;margin:0 8px}
+
+  @media (max-width:900px){
+    .offer .grid,.thrive .grid,.evid .grid,.vid,.vs{grid-template-columns:1fr}
+    .flips{grid-template-columns:1fr 1fr}
+    .memo{transform:none}
+  }
+  @media (max-width:600px){
+    .flips{grid-template-columns:1fr}
+    .flip{height:210px}
+    .tools{grid-template-columns:1fr}
+    .yours .grid{grid-template-columns:1fr;gap:10px}
+    .yours .icon{font-size:60px}
+    .memo .row{flex-direction:column;gap:0}
+    .memo .row b{min-width:0}
+    .scrollcue{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none;transition:none} .flip .in{transition:none} }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="j">Journey</span><span class="h">-HVAC</span></a>
+  <nav class="nav">
+    <a class="opt home" href="/">Home</a>
+    <a class="opt on" href="/why" aria-current="page">Why Journey</a>
+    <a class="opt" href="/features">Features</a>
+    <a class="opt" href="/signup">Plans &amp; pricing</a>
+    <a class="opt" href="/demo">Watch the demo</a>
+    <a class="tel" href="tel:+18446251351" aria-label="Call (844) 625-1351"><span class="long">📞 (844) 625-1351</span><span class="short">Call</span></a>
+    <a class="cta" href="/start#book">Book a demo</a>
+  </nav>
+</div></header>
+
+<!-- 1 -->
+<section class="hero" id="hero">
+  <div class="bigyears AB" aria-hidden="true">35</div>
+  <div class="wrap">
+    <span class="k2">Why Journey</span>
+    <h1 class="AB">Built in a <em>service truck</em>,<br>not a <span class="strike">boardroom</span>.</h1>
+    <p class="lead">Journey-HVAC was built by an HVAC contractor with 35 years in the trade, who runs his own company on it every day. Every screen answers a problem he has had to solve himself, on a real job, for a real customer.</p>
+    <div class="ribbon">
+      <span><b data-count="35">0</b> years in HVAC</span>
+      <span><b data-count="2">0</b> AC companies owned</span>
+      <span><b data-count="3">0</b> restaurants owned</span>
+      <span><b>✓</b> Microsoft certified</span>
+      <span><b data-count="1">0</b> app that runs his own shop</span>
+    </div>
+  </div>
+  <div class="scrollcue">The story<i></i></div>
+</section>
+
+<!-- 2 -->
+<section class="offer">
+  <div class="wrap grid">
+    <div class="memo rv" id="memo">
+      <h3>JOB OFFER</h3>
+      <div class="row"><b>Position:</b><span>Sales Technician</span></div>
+      <div class="row"><b>Experience needed:</b><span>None</span></div>
+      <div class="row"><b>Technical training:</b><span>Not required</span></div>
+      <div class="row"><b>Pay:</b><span>"As much as you want"</span></div>
+      <div class="stamp">NO THANKS</div>
+    </div>
+    <div class="rv">
+      <span class="k2" style="color:#0070C0">Where it started</span>
+      <h2 class="AB">The job offer that started it.</h2>
+      <p>After finishing a two-year HVAC technical program, Lloyd applied to his first company. They told him he didn't need technical experience. He could make as much money as he wanted, as a "Sales Technician."</p>
+      <p>That offer said everything about how much of the industry is built: around the sale, not the repair. Decades later, the same pressure still costs homeowners money, burns out good technicians, and lets the company with the biggest ad budget beat the company that does the best work.</p>
+      <div class="punch">Journey is built to change who wins.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="answers">
+  <div class="wrap">
+    <div class="rv">
+      <span class="k2">35 years of answers</span>
+      <h2 class="AB">Every feature started as a problem<br>he had to solve himself.</h2>
+      <p class="intro">Lloyd has owned two AC companies and three restaurants, worked in bookkeeping and senior management, and earned his Microsoft certification along the way. He has built businesses that worked and lived through ones that didn't. You learn different things from each.</p>
+      <p class="hint">Tap a card to see how Journey answers it →</p>
+    </div>
+    <div class="flips">
+      <button class="flip rv" type="button"><div class="in">
+        <div class="f"><span class="tag">The problem</span><p>The 9 PM call that goes to voicemail is a job your competitor gets.</p><span class="tap">See the answer ↻</span></div>
+        <div class="b"><span class="tag">Journey's answer</span><p><strong>Clara, the AI receptionist,</strong> answers every call, day or night, in English or Spanish, and books it on your calendar.</p></div>
+      </div></button>
+      <button class="flip rv" type="button"><div class="in">
+        <div class="f"><span class="tag">The problem</span><p>The on-call tech who's up all night answering the phone is the tech who quits.</p><span class="tap">See the answer ↻</span></div>
+        <div class="b"><span class="tag">Journey's answer</span><p><strong>Clara takes the calls.</strong> Your technician is woken only when a customer truly needs someone tonight.</p></div>
+      </div></button>
+      <button class="flip rv" type="button"><div class="in">
+        <div class="f"><span class="tag">The problem</span><p>Customers hang up on call centers and robotic phone menus.</p><span class="tap">See the answer ↻</span></div>
+        <div class="b"><span class="tag">Journey's answer</span><p><strong>Clara talks like your best front-desk person</strong> and always offers a callback from a real person.</p></div>
+      </div></button>
+      <button class="flip rv" type="button"><div class="in">
+        <div class="f"><span class="tag">The problem</span><p>When you sell your company, your customers and agreements are what it's worth.</p><span class="tap">See the answer ↻</span></div>
+        <div class="b"><span class="tag">Journey's answer</span><p><strong>Every system, visit and agreement is recorded,</strong> so that value is on paper, not in someone's head.</p></div>
+      </div></button>
+      <button class="flip rv" type="button"><div class="in">
+        <div class="f"><span class="tag">The problem</span><p>Small shops lose money in places the big platforms never look.</p><span class="tap">See the answer ↻</span></div>
+        <div class="b"><span class="tag">Journey's answer</span><p><strong>Hidden work phone numbers, GPS on the clock, alerts for unknown devices,</strong> and inventory sized for a three-truck shop.</p></div>
+      </div></button>
+      <button class="flip rv" type="button"><div class="in">
+        <div class="f"><span class="tag">The problem</span><p>Recurring work only comes back if someone remembers to book it.</p><span class="tap">See the answer ↻</span></div>
+        <div class="b"><span class="tag">Journey's answer</span><p><strong>Next Visit, right on the job card:</strong> next year's appointment booked, or the office reminded to call, before the tech leaves the driveway.</p></div>
+      </div></button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="thrive">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="k2" style="color:#0070C0">From Surviving to Thriving</span>
+      <h2 class="AB">Big-company tools.<br>Small-shop size.</h2>
+      <p>Journey's motto means one thing: the small contractor should be able to compete with anyone in town, and in some things, beat them.</p>
+      <p>So a two-truck shop gets the same class of tools as the big companies, not a stripped-down version. When a homeowner compares two companies, the one with the better experience gets the call. Journey makes that experience yours.</p>
+    </div>
+    <div class="panel rv">
+      <div class="lbl"><span>How many trucks do you run?</span><output id="tv">2</output></div>
+      <input id="trucks" type="range" min="1" max="50" value="2" aria-label="Number of trucks">
+      <div class="scale"><span>1 truck</span><span>50 trucks</span></div>
+      <ul class="tools" id="tools">
+        <li><i>✓</i>AI receptionist (Clara)</li>
+        <li><i>✓</i>Scheduling &amp; dispatch</li>
+        <li><i>✓</i>Live map of your techs</li>
+        <li><i>✓</i>Field app for technicians</li>
+        <li><i>✓</i>Estimates signed on the spot</li>
+        <li><i>✓</i>Card payments to your bank</li>
+        <li><i>✓</i>Maintenance agreements</li>
+        <li><i>✓</i>Your own customer app*</li>
+      </ul>
+      <div class="note" id="tnote">At 2 trucks, you get the same class of tools as the biggest shop in town.</div>
+      <div style="font-size:12.5px;color:var(--mute);margin-top:10px">*No one else in the US offers it. Limited per area, by approval.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="agent">
+  <div class="wrap">
+    <div class="rv">
+      <span class="k2">AI that does the work</span>
+      <h2 class="AB">Most software calls a chatbot "AI."</h2>
+      <p class="intro">Journey is built in a different direction: AI agents that take the initiative and get work done, while your people stay in charge of the decisions. Here's the difference on a real call.</p>
+    </div>
+    <div class="vs rv">
+      <div class="chat bot"><h4>A chatbot</h4><div class="msgs" id="botm"></div></div>
+      <div class="chat ag"><h4>Clara, a Journey agent</h4><div class="msgs" id="agm"></div></div>
+    </div>
+    <div class="play rv"><button class="btn2" id="runchat" type="button">▶ Play the call</button><span style="color:#8FB4D0;font-size:14.5px">Same customer. Same 9 PM call.</span></div>
+    <div class="vid rv">
+      <div class="vbox" id="vbox"><img src="/videos/clara.jpg" alt="Clara answering a call for an HVAC company"><button type="button" aria-label="Play the Clara video"><span>▶</span></button></div>
+      <p><b>Clara doesn't just take messages; she books jobs.</b> Journey's assistants prepare the follow-up, flag the agreement that's about to lapse, and set up next year's visit, so your team approves work instead of starting it from scratch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="evid">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="k2" style="color:#0070C0">The evidence comes first</span>
+      <h2 class="AB">Homeowners don't trust what they can't see.</h2>
+      <p>So Journey is built to show its work: the measured reading next to any conclusion, the inspection kept separate from the sales offer, and room for a technician to say "your system is fine" and close the ticket.</p>
+      <p>Shops that work that way earn the homeowner's trust, and the repeat call that comes with it. Journey makes it the easy way to work.</p>
+    </div>
+    <div class="gauge rv" id="gauge">
+      <div style="font-size:13px;font-weight:800;letter-spacing:.14em;color:#8FB4D0;text-transform:uppercase;margin-bottom:6px">Tune-up readings · 3-ton system</div>
+      <div class="row"><div>Suction pressure<div class="rng">Target 115–125 psi</div></div><div style="text-align:right"><div class="val" data-to="118">0</div><span class="pill">In range</span></div></div>
+      <div class="row"><div>Superheat<div class="rng">Target 8–12 °F</div></div><div style="text-align:right"><div class="val" data-to="10">0</div><span class="pill">In range</span></div></div>
+      <div class="row"><div>Temperature split<div class="rng">Target 16–22 °F</div></div><div style="text-align:right"><div class="val" data-to="19">0</div><span class="pill">In range</span></div></div>
+      <div class="verdict" id="verdict">Your system is fine. No repair needed.<small>The readings are right there for the homeowner to see.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="quiz">
+  <div class="wrap">
+    <div class="rv">
+      <span class="k2" style="color:var(--yel)">Journey isn't for every shop</span>
+      <h2 class="AB">Three questions.<br>Is Journey built for you?</h2>
+      <p class="intro">The customer app is offered to a limited number of companies in each area, and each one is approved personally: licensed and insured, treats customers right, and wants to grow. If every shop has it, it's not an edge.</p>
+    </div>
+    <div class="qbox rv" id="qbox">
+      <div id="qq">
+        <div class="qstep" id="qstep">Question 1 of 3</div>
+        <div class="qtext" id="qtext"></div>
+        <div class="qbtns"><button type="button" data-a="1">Yes</button><button type="button" data-a="0">No</button></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="res" id="resY">
+        <h3>Journey was built for you.</h3>
+        <p>You want the work done right and the customer calling you back for years. That's exactly who Journey is built for. Seats for the customer app are limited per area, so see what's still open where you work.</p>
+        <div class="play"><a class="btn2" href="/start#book">Book a demo</a><a class="btn2 ghost" href="tel:+18446251351">Call (844) 625-1351</a></div>
+      </div>
+      <div class="res" id="resN">
+        <h3>Then Journey will probably get in your way.</h3>
+        <p>If your business depends on selling people things they don't need, Journey isn't the right tool. If it depends on doing the work right and being the company people call back, Journey was built for you.</p>
+        <div class="play"><button class="btn2 ghost" type="button" id="again">Take it again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="yours">
+  <div class="wrap grid rv">
+    <div class="icon">🔐</div>
+    <div>
+      <h2 class="AB">Your company's, not ours.</h2>
+      <p>Your phone number, your customers and your records belong to your company. When an employee moves on, the customers, equipment and job history stay with you, walled off from every other business on Journey.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="final">
+  <div class="wrap rv">
+    <h2 class="AB">See what <em>35 years</em><br>looks like in software.</h2>
+    <p>Book a demo, and Lloyd will walk you through Journey on the kinds of calls your shop takes every day. Ask what's still open in your area while you're at it.</p>
+    <div class="btns"><a class="btn2" href="/start#book">Book a demo</a><a class="btn2 ghost" href="tel:+18446251351">Call (844) 625-1351</a></div>
+    <div class="motto">Journey-HVAC · From Surviving to Thriving</div>
+  </div>
+</section>
+
+<footer class="ft">© 2026 Journey-HVAC · <a href="tel:+18446251351">(844) 625-1351</a>·<a href="/">Home</a>·<a href="/why">Why Journey</a>·<a href="/demo">Watch the tour</a>·<a href="/signup">Plans &amp; pricing</a>·<a href="/privacy.html">Privacy</a>·<a href="/terms.html">Terms</a>·<a href="/support">Support</a></footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hero: strike-through + count up
+  var hero = document.getElementById('hero');
+  setTimeout(function () { hero.classList.add('go'); }, 150);
+  [].forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+    var to = +el.dataset.count, t0 = null;
+    if (reduce) { el.textContent = to; return; }
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+    setTimeout(function () { requestAnimationFrame(step); }, 400);
+  });
+
+  // reveal on view; one-off effects when a block first shows
+  var once = {
+    memo: function (el) { setTimeout(function () { el.classList.add('stamped'); }, 700); },
+    gauge: function () {
+      [].forEach.call(document.querySelectorAll('.gauge .val'), function (v, i) {
+        var to = +v.dataset.to, t0 = null;
+        function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1100); v.textContent = Math.round(to * k); if (k < 1) requestAnimationFrame(step); }
+        setTimeout(function () { requestAnimationFrame(step); }, 250 + i * 250);
+      });
+      setTimeout(function () { document.getElementById('verdict').classList.add('show'); }, 1500);
+    }
+  };
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (once[e.target.id]) once[e.target.id](e.target);
+    });
+  }, { threshold: 0.18 }) : null;
+  [].forEach.call(document.querySelectorAll('.rv'), function (el, i) {
+    if (el.classList.contains('flip')) el.style.transitionDelay = (i % 3) * 90 + 'ms';
+    if (io) io.observe(el); else { el.classList.add('in'); if (once[el.id]) once[el.id](el); }
+  });
+
+  // flip cards
+  [].forEach.call(document.querySelectorAll('.flip'), function (b) { b.addEventListener('click', function () { b.classList.toggle('on'); }); });
+
+  // trucks slider
+  var r = document.getElementById('trucks'), out = document.getElementById('tv'), note = document.getElementById('tnote'), lis = document.querySelectorAll('#tools li');
+  r.addEventListener('input', function () {
+    var n = +r.value; out.textContent = n;
+    note.textContent = 'At ' + n + (n === 1 ? ' truck' : ' trucks') + ', you get the same class of tools as the biggest shop in town.';
+    [].forEach.call(lis, function (li, i) { setTimeout(function () { li.classList.add('pop'); setTimeout(function () { li.classList.remove('pop'); }, 220); }, i * 35); });
+  });
+
+  // chatbot vs agent
+  var BOT = [['c', 'My AC quit. It\'s 92 in here and I have a newborn.'], ['meh', 'Thank you for contacting us! Our office hours are 8 AM to 5 PM.'], ['c', 'Can someone come out tomorrow?'], ['meh', 'I\'m sorry, I didn\'t understand. Please choose: Billing, Sales, Service.'], ['c', '...'], ['meh', 'Your message has been recorded. Someone may contact you.']];
+  var AG = [['c', 'My AC quit. It\'s 92 in here and I have a newborn.'], ['a', 'I\'m sorry, that\'s rough with a baby. Let\'s get you taken care of. Is this for 1418 SE 3rd Ave?'], ['c', 'Yes. Can someone come tomorrow?'], ['a', 'I have tomorrow between 8 and 11 AM, or I can have our on-call technician call you right now.'], ['c', '8 to 11 works.'], ['ok', '✓ Booked: tomorrow, 8–11 AM. Text confirmation sent.']];
+  var timer = [];
+  function run() {
+    timer.forEach(clearTimeout); timer = [];
+    var bm = document.getElementById('botm'), am = document.getElementById('agm'); bm.innerHTML = ''; am.innerHTML = '';
+    function add(box, m, d) { timer.push(setTimeout(function () { var e = document.createElement('div'); e.className = 'm ' + m[0]; e.textContent = m[1]; box.appendChild(e); requestAnimationFrame(function () { e.classList.add('show'); }); }, d)); }
+    BOT.forEach(function (m, i) { add(bm, m, 300 + i * 1100); });
+    AG.forEach(function (m, i) { add(am, m, 300 + i * 1100); });
+    document.getElementById('runchat').textContent = '↻ Play it again';
+  }
+  document.getElementById('runchat').addEventListener('click', run);
+
+  // click-to-play video (no autoplay)
+  var vb = document.getElementById('vbox');
+  vb.querySelector('button').addEventListener('click', function () {
+    vb.innerHTML = '<video src="/videos/clara.mp4" poster="/videos/clara.jpg" controls autoplay playsinline></video>';
+  });
+
+  // quiz
+  var Q = ['Do you want customers calling you back for years, not just once?', 'When a system is fine, will your techs say so, even if it means no sale today?', 'Are you ready to compete with the biggest shop in town?'];
+  var qi = 0, yes = true;
+  var qtext = document.getElementById('qtext'), qstep = document.getElementById('qstep'), dots = document.querySelectorAll('#qbox .dots i');
+  function showQ() { qtext.textContent = Q[qi]; qstep.textContent = 'Question ' + (qi + 1) + ' of 3'; [].forEach.call(dots, function (d, i) { d.classList.toggle('on', i <= qi); }); }
+  [].forEach.call(document.querySelectorAll('#qq button'), function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.a === '0') yes = false;
+      qi++;
+      if (qi < Q.length) { showQ(); return; }
+      document.getElementById('qq').style.display = 'none';
+      document.getElementById(yes ? 'resY' : 'resN').style.display = 'block';
+    });
+  });
+  document.getElementById('again').addEventListener('click', function () { qi = 0; yes = true; document.getElementById('resN').style.display = 'none'; document.getElementById('qq').style.display = ''; showQ(); });
+  showQ();
+})();
+</script>
+<script src="https://journey-hvac.app/clara-widget.js" data-org="5bb0e0a2-9a0a-4f45-96b9-69e7fe31ba8b" data-label="Talk to Clara" data-color="#00A6D6" async></script>
+</body>
+</html>
