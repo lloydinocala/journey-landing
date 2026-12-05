@@ -17,7 +17,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'jr-card'; b.dataset.i = i;
     b.setAttribute('aria-label', 'Play: ' + v.t + (v.len ? ' (' + v.len + ')' : ''));
-    b.innerHTML = '<span class="jr-thumb">' + (v.poster ? '<img src="' + esc(v.poster) + '" alt="" loading="lazy" draggable="false">' : '') +
+    b.innerHTML = '<span class="jr-thumb">' + (v.poster ? '<img src="' + esc(v.poster) + '" alt="" draggable="false">' : '') +
       (v.len ? '<span class="jr-len">' + v.len + '</span>' : '') + '<span class="jr-pb">' + PLAY + '</span></span>' +
       '<span class="jr-cap"><b>' + esc(v.t) + '</b></span>';
     return b;
@@ -81,9 +81,9 @@
       } else if (moving()) x -= speed * dt;
       wrap(); draw();
       requestAnimationFrame(tick);
-    load().then(function (d) { if (!d.items.length) { root.hidden = true; return } build(d.items) });
     }
     requestAnimationFrame(tick);
+    load().then(function (d) { if (!d.items.length) { root.hidden = true; return } build(d.items) });
 
     function setPaused(p) {
       userPaused = p; root.classList.toggle('is-paused', p);
@@ -101,8 +101,9 @@
     bNext.addEventListener('click', function () { go(1) });
     bPrev.addEventListener('click', function () { go(-1) });
 
-    view.addEventListener('mouseenter', function () { hover = true });
-    view.addEventListener('mouseleave', function () { hover = false });
+    // pause while a MOUSE rests on the row (a finger tap on a phone must never leave it paused)
+    view.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true });
+    view.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false });
     new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting }).observe(view);
 
     // drag / swipe the row; a tiny movement still counts as a click
@@ -114,13 +115,13 @@
     addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       var dx = e.clientX - drag.x0; moved = Math.max(moved, Math.abs(dx));
-      if (moved > 6) { x = drag.from + dx; track.classList.add('jr-dragging') }
+      if (moved > 12) { x = drag.from + dx; track.classList.add('jr-dragging') }
     });
     function endDrag() { if (drag) { drag = null; setTimeout(function () { track.classList.remove('jr-dragging') }, 0) } }
     addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
 
     track.addEventListener('click', function (e) {
-      var c = e.target.closest('.jr-card'); if (!c || moved > 6) return;
+      var c = e.target.closest('.jr-card'); if (!c || moved > 12) return; moved = 0;
       open(L[+c.dataset.i]);
     });
     root.addEventListener('keydown', function (e) {
