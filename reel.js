@@ -32,7 +32,7 @@
     loading = fetch(SB + '/rest/v1/site_videos?select=id,title,blurb,video_path,poster_path,vertical_path,vertical_poster_path,duration_sec&is_active=eq.true&order=sort_order.asc,created_at.asc', { headers: { apikey: KEY } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json() })
       .then(function (rows) {
-        var f = function (p) { return p ? FILES + p : '' };
+        var f = function (p) { return p ? (/^https?:/.test(p) ? p : FILES + p) : '' };
         V = rows.map(function (r) {
           return { id: r.id, t: r.title, d: r.blurb || '', len: len(r.duration_sec),
             src: f(r.video_path) || f(r.vertical_path), poster: f(r.poster_path) || f(r.vertical_poster_path),

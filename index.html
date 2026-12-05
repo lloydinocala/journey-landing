@@ -193,7 +193,7 @@ footer a{color:var(--muted);margin:0 8px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.play{animation:none}}
 </style>
-<link rel="stylesheet" href="/reel.css?v=5">
+<link rel="stylesheet" href="/reel.css?v=6">
 </head>
 <body>
 
@@ -499,7 +499,7 @@ footer a{color:var(--muted);margin:0 8px}
   au.addEventListener('timeupdate',function(){ render(au.currentTime); if(au.duration){pt.style.width=(au.currentTime/au.duration*100)+'%'; ptime.textContent=fmt(au.duration-au.currentTime)} });
 })();
 </script>
-<script src="/reel.js?v=5"></script>
+<script src="/reel.js?v=6"></script>
 <script>
 (function(){
   var reel=document.getElementById('reel'), film=document.getElementById('film'), au=document.getElementById('audio');
