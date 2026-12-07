@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /delete-account.html
+Disallow: /customer-app-delete.html
+Disallow: /api/
+
+Sitemap: https://www.journey-hvac.com/sitemap.xml
