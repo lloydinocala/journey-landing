@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/hub.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/t.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -98,7 +99,7 @@
   });
   function play(i, start) {
     cur = i; var v = VIDEOS[i];
-    vid.poster = '/videos/' + v.id + '.jpg'; vid.src = '/videos/' + v.id + '.mp4';
+    vid.dataset.title = v.t; vid.poster = '/videos/' + v.id + '.jpg'; vid.src = '/videos/' + v.id + '.mp4';
     document.getElementById('vTitle').textContent = v.t; document.getElementById('vDesc').textContent = v.d;
     [].forEach.call(list.children, function (c, k) { c.classList.toggle('on', k === i); });
     if (start) vid.play().catch(function () {});

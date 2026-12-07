@@ -65,6 +65,7 @@
       var b = right.querySelector('#bk_go'); b.disabled = true; b.textContent = 'Booking…';
       api(body).then(function (d) {
         if (d && d.ok) {
+          if (window.jt) jt('booked', opts.purpose || 'demo');
           root.innerHTML = '<div class="panel done"><div class="big">✅</div><h3>You\'re booked.</h3><p>Lloyd will call you <b>' + esc(d.when || '') + '</b> (Eastern).</p>' +
             (body.reminders_ok ? '<p style="margin-top:6px">A confirmation is on its way, with reminders before the call.</p>' : '') +
             '<p style="margin-top:14px">Need a different time? Call or text <a href="tel:+18446251351"><b>' + PHONE + '</b></a>.</p></div>';
@@ -82,7 +83,7 @@
       if (!day) return;
       day.slots.forEach(function (s) {
         var t = el('button', { class: 'time' + (state.slot === s.slot ? ' on' : ''), type: 'button', title: eastern ? '' : localLabel(s.slot) + ' your time' }, esc(s.label));
-        t.addEventListener('click', function () { state.slot = s.slot; state.label = s.label; renderTimes(); renderRight(); });
+        t.addEventListener('click', function () { if (window.jt && !state.slot) jt('pick_time', opts.purpose || 'demo'); state.slot = s.slot; state.label = s.label; renderTimes(); renderRight(); });
         timesEl.appendChild(t);
       });
     }

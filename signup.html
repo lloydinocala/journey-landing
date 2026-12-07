@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/hub.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/t.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -176,6 +177,7 @@
     JourneyHub.api(body).then(function (d) {
       b.disabled = false; b.textContent = 'Continue to your setup call →';
       if (!d || !d.ok) return err((d && d.error) || 'Something went wrong. Please try again.');
+      if (window.jt) jt('signup');
       lead = { id: d.lead_id, name: body.name, company: body.company, email: body.email, phone: body.phone, team: body.team, language: body.language };
       JourneyHub.mountBooking(document.getElementById('booking'), { purpose: 'onboarding', lead: lead, onDone: function (when) {
         document.getElementById('doneText').innerHTML = 'Your setup call is booked for <b>' + JourneyHub.esc(when) + '</b> (Eastern). Lloyd will call you then and set up your account with you.';

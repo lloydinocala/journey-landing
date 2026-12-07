@@ -47,7 +47,7 @@
   /* ---------- our own player: starts on the tap, nothing links away, tells us when it ends ---------- */
   function play(box, v, onEnd) {
     var el = document.createElement('video');
-    el.className = 'jr-frame'; el.src = v.src || v.vsrc; if (v.poster) el.poster = v.poster;
+    el.className = 'jr-frame'; el.dataset.title = v.t || ''; el.src = v.src || v.vsrc; if (v.poster) el.poster = v.poster;
     el.controls = true; el.playsInline = true; el.preload = 'auto';
     el.setAttribute('playsinline', ''); el.setAttribute('controlsList', 'nodownload noplaybackrate'); el.disablePictureInPicture = true;
     el.addEventListener('ended', function () { if (onEnd) onEnd() });
@@ -92,7 +92,7 @@
       i = (k + n) % n;
       tB.textContent = list[i].t; tS.textContent = list[i].d || ''; count.textContent = (i + 1) + ' / ' + n;
       vid.classList.remove('on'); vid.classList.toggle('jv-fit', !tall(list[i])); bar.style.width = '0';
-      vid.poster = posterOf(list[i]) || ''; vid.src = srcOf(list[i]);
+      vid.dataset.title = list[i].t || ''; vid.poster = posterOf(list[i]) || ''; vid.src = srcOf(list[i]);
       playNow();
     }
     function playNow() {
