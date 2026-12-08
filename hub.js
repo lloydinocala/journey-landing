@@ -28,11 +28,26 @@
     var daysEl = left.querySelector('.days'), timesEl = left.querySelector('.times'), tzEl = left.querySelector('.tz');
     tzEl.textContent = 'Times shown in Eastern Time (Ocala, FL). Every call is set for an hour; it can run longer if you need.' + (eastern ? '' : ' Your local time is shown when you pick a slot.');
 
+    // The form is built once; picking a day or time only updates the banner and the button,
+    // so anything the visitor already typed stays put.
+    function pickHtml() {
+      return state.slot ? '📅 ' + esc(dayParts(state.day).long) + ' at ' + esc(state.label) + ' Eastern' + (eastern ? '' : ' <span style="font-weight:500">(' + esc(localLabel(state.slot)) + ' your time)</span>') : 'Pick a time on the left.';
+    }
     function renderRight() {
-      var pick = state.slot ? '<div class="picked">📅 ' + esc(dayParts(state.day).long) + ' at ' + esc(state.label) + ' Eastern' + (eastern ? '' : ' <span style="font-weight:500">(' + esc(localLabel(state.slot)) + ' your time)</span>') + '</div>' : '<div class="picked" style="background:#F2F2F2;color:#5C6B7A">Pick a time on the left.</div>';
+      var pk = right.querySelector('.picked'), go = right.querySelector('#bk_go');
+      if (pk && go) {
+        pk.innerHTML = pickHtml();
+        pk.style.background = state.slot ? '' : '#F2F2F2'; pk.style.color = state.slot ? '' : '#5C6B7A';
+        if (go.textContent.indexOf('…') < 0) go.disabled = !state.slot;
+        return;
+      }
+      buildRight();
+    }
+    function buildRight() {
+      var pick = '<div class="picked"' + (state.slot ? '' : ' style="background:#F2F2F2;color:#5C6B7A"') + '>' + pickHtml() + '</div>';
       if (lead) {
         right.innerHTML = '<h3>2 · Confirm your setup call</h3>' + pick +
-          '<p style="font-size:14px;color:#5C6B7A;margin-top:8px">Lloyd will call <b>' + esc(lead.name) + '</b> at <b>' + esc(lead.phone) + '</b>. We\'ll email the confirmation to ' + esc(lead.email) + '.</p>' +
+          '<p style="font-size:14px;color:#5C6B7A;margin-top:8px">We\'ll email the confirmation and the link to join to <b>' + esc(lead.email) + '</b>.</p>' +
           '<form class="fm" onsubmit="return false"><label class="chk"><input type="checkbox" id="bk_rem"> <span>Yes, text me a booking confirmation and reminders (the day before and an hour before) from Journey-HVAC at the phone number above. Up to 3 texts per booking. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Not required to book. <a href="/privacy.html" target="_blank">Privacy Policy</a> · <a href="/terms.html" target="_blank">Terms</a></span></label>' +
           '<button class="btn solid wide" id="bk_go"' + (state.slot ? '' : ' disabled') + '>Book my setup call</button><div class="msg" id="bk_msg"></div></form>';
       } else {
@@ -66,8 +81,8 @@
       api(body).then(function (d) {
         if (d && d.ok) {
           if (window.jt) jt('booked', opts.purpose || 'demo');
-          root.innerHTML = '<div class="panel done"><div class="big">✅</div><h3>You\'re booked.</h3><p>Lloyd will call you <b>' + esc(d.when || '') + '</b> (Eastern).</p>' +
-            (body.reminders_ok ? '<p style="margin-top:6px">A confirmation is on its way, with reminders before the call.</p>' : '') +
+          root.innerHTML = '<div class="panel done"><div class="big">✅</div><h3>You\'re booked.</h3><p>Your ' + (lead ? 'setup call' : 'demo') + ' is set for <b>' + esc(d.when || '') + '</b> (Eastern).</p>' +
+            '<p style="margin-top:6px">We\'re emailing your confirmation now, with the link to join. ' + (body.reminders_ok ? 'Text reminders will follow the day before and an hour before.' : 'You\'ll get an email reminder before we meet.') + '</p>' +
             '<p style="margin-top:14px">Need a different time? Call or text <a href="tel:+18446251351"><b>' + PHONE + '</b></a>.</p></div>';
           if (opts.onDone) opts.onDone(d.when);
           return;
