@@ -26,7 +26,7 @@
     var right = el('div', { class: 'panel' });
     var grid = el('div', { class: 'book' }); grid.appendChild(left); grid.appendChild(right); root.appendChild(grid);
     var daysEl = left.querySelector('.days'), timesEl = left.querySelector('.times'), tzEl = left.querySelector('.tz');
-    tzEl.textContent = 'Times shown in Eastern Time (Ocala, FL). Every call is set for an hour; it can run longer if you need.' + (eastern ? '' : ' Your local time is shown when you pick a slot.');
+    tzEl.textContent = 'Times shown in Eastern Time (Ocala, FL). Demos and setup calls run 40 minutes on Zoom.' + (eastern ? '' : ' Your local time is shown when you pick a slot.');
 
     // The form is built once; picking a day or time only updates the banner and the button,
     // so anything the visitor already typed stays put.
