@@ -64,6 +64,18 @@
       "dest": "/why.html"
     },
     {
+      "src": "/articles/?",
+      "dest": "/api/articles"
+    },
+    {
+      "src": "/articles/([a-z0-9-]+)/?",
+      "dest": "/api/articles?slug=$1"
+    },
+    {
+      "src": "/articles-sitemap\\.xml",
+      "dest": "/api/articles?sitemap=1"
+    },
+    {
       "handle": "filesystem"
     }
   ]

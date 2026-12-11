@@ -5,3 +5,4 @@ Disallow: /customer-app-delete.html
 Disallow: /api/
 
 Sitemap: https://www.journey-hvac.com/sitemap.xml
+Sitemap: https://www.journey-hvac.com/articles-sitemap.xml
