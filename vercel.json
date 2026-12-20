@@ -76,6 +76,14 @@
       "dest": "/api/articles?sitemap=1"
     },
     {
+      "src": "/pages-sitemap\\.xml",
+      "dest": "/api/pages?sitemap=1"
+    },
+    {
+      "src": "/(ai-receptionist-for-hvac|duct-cleaning-software|commercial-hvac-software|hvac-[a-z0-9-]+|[a-z0-9-]+-alternative(?:-for-hvac)?)/?",
+      "dest": "/api/pages?slug=$1"
+    },
+    {
       "handle": "filesystem"
     }
   ]
